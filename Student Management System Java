@@ -1,0 +1,135 @@
+import java.util.*;
+
+class Student {
+    private int id;
+    private String name;
+    private int age;
+    private String department;
+
+    public Student(int id, String name, int age, String department) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.department = department;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getDepartment() { return department; }
+
+    public void setName(String name) { this.name = name; }
+    public void setAge(int age) { this.age = age; }
+    public void setDepartment(String department) { this.department = department; }
+
+    @Override
+    public String toString() {
+        return "ID: " + id + ", Name: " + name + ", Age: " + age + ", Department: " + department;
+    }
+}
+
+class StudentManagementSystem {
+    private Map<Integer, Student> students = new HashMap<>();
+
+    public void addStudent(Student student) {
+        students.put(student.getId(), student);
+        System.out.println("✔ Student added successfully!\n");
+    }
+
+    public void removeStudent(int id) {
+        if (students.containsKey(id)) {
+            students.remove(id);
+            System.out.println("✔ Student removed!\n");
+        } else {
+            System.out.println("✘ Student not found!\n");
+        }
+    }
+
+    public void updateStudent(int id, String name, int age, String dept) {
+        if (students.containsKey(id)) {
+            Student s = students.get(id);
+            s.setName(name);
+            s.setAge(age);
+            s.setDepartment(dept);
+            System.out.println("✔ Student updated!\n");
+        } else {
+            System.out.println("✘ Student not found!\n");
+        }
+    }
+
+    public void viewStudents() {
+        if (students.isEmpty()) {
+            System.out.println("No students available.\n");
+            return;
+        }
+        System.out.println("--- Student List ---");
+        for (Student s : students.values()) {
+            System.out.println(s);
+        }
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StudentManagementSystem sms = new StudentManagementSystem();
+
+        while (true) {
+            System.out.println("===== Student Management System =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. Remove Student");
+            System.out.println("3. Update Student");
+            System.out.println("4. View All Students");
+            System.out.println("5. Exit");
+            System.out.println("=====================================");
+            System.out.print("Enter choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt(); sc.nextLine();
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter Age: ");
+                    int age = sc.nextInt(); sc.nextLine();
+                    System.out.print("Enter Department: ");
+                    String dept = sc.nextLine();
+                    sms.addStudent(new Student(id, name, age, dept));
+                    break;
+
+                case 2:
+                    System.out.print("Enter ID to remove: ");
+                    int removeId = sc.nextInt();
+                    sms.removeStudent(removeId);
+                    break;
+
+                case 3:
+                    System.out.print("Enter ID to update: ");
+                    int updateId = sc.nextInt(); sc.nextLine();
+                    System.out.print("Enter New Name: ");
+                    String newName = sc.nextLine();
+                    System.out.print("Enter New Age: ");
+                    int newAge = sc.nextInt(); sc.nextLine();
+                    System.out.print("Enter New Department: ");
+                    String newDept = sc.nextLine();
+                    sms.updateStudent(updateId, newName, newAge, newDept);
+                    break;
+
+                case 4:
+                    sms.viewStudents();
+                    break;
+
+                case 5:
+                    System.out.println("Exiting... Goodbye!");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice!\n");
+            }
+        }
+    }
+}
